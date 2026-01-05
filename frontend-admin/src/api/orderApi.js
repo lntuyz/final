@@ -3,7 +3,7 @@
 // ===============================================
 
 const BASE_URL = "http://localhost:5001/api/admin/order_management";
-import { tokenStorage } from "../utils/token";
+import { tokenStorage } from "../utils/token.js";
 
 const getAuthHeaders = () => {
   const token = tokenStorage.get();

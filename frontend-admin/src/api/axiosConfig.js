@@ -2,7 +2,7 @@
 // Location: src/api/axiosConfig.js
 // ===============================================
 import axios from "axios";
-import { tokenStorage } from "../utils/token";
+import { tokenStorage } from "../utils/token.js";
 
 const api = axios.create({
   // Vite proxy sẽ chuyển:

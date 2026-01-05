@@ -298,101 +298,73 @@ const DashboardView = () => {
     );
   }
 
-  // ===== SUPER ADMIN =====
+  // ===== SUPER ADMIN ===== 
   if (isSuperAdmin) {
-    const totalRevenue =
-      revenuePerBranch?.reduce((sum, b) => sum + (b.total_revenue || 0), 0) ||
-      0;
-    const totalOrders =
-      orderStats?.reduce((sum, o) => sum + (o.count || 0), 0) || 0;
+    const totalRevenue = revenuePerBranch?.reduce((sum, b) => sum + (b.total_revenue || 0), 0) || 0;
+    const totalOrders = orderStats?.reduce((sum, o) => sum + (o.count || 0), 0) || 0;
 
     const revenueBarData = {
-      labels: revenuePerBranch?.map((b) => b.branch_name) || [],
-      datasets: [
-        {
-          label: "Doanh thu",
-          data: revenuePerBranch?.map((b) => b.total_revenue) || [],
-          backgroundColor: "#10b981",
-          borderRadius: 8,
-        },
-      ],
+      labels: revenuePerBranch?.map(b => b.branch_name) || [],
+      datasets: [{
+        label: 'Doanh thu',
+        data: revenuePerBranch?.map(b => b.total_revenue) || [],
+        backgroundColor: '#10b981',
+        borderRadius: 8
+      }]
     };
-
-    // ✅ CHỈ LẤY 3 TRẠNG THÁI và MAP SANG TIẾNG VIỆT
-    const statusMapping = {
-      Pending: "Chưa xử lý",
-      Delivered: "Đã giao",
-      Processing: "Đang giao",
-    };
-
-    const allowedStatuses = ["Pending", "Delivered", "Processing"];
-    const filteredOrderStats =
-      orderStats?.filter((o) => allowedStatuses.includes(o.status)) || [];
 
     const orderPieData = {
-      labels: filteredOrderStats.map(
-        (o) => statusMapping[o.status] || o.status
-      ),
-      datasets: [
-        {
-          data: filteredOrderStats.map((o) => o.count),
-          backgroundColor: ["#3b82f6", "#10b981", "#f59e0b"],
-          borderWidth: 0,
-        },
-      ],
+      labels: orderStats?.map(o => o.status) || [],
+      datasets: [{
+        data: orderStats?.map(o => o.count) || [],
+        backgroundColor: ['#10b981', '#f59e0b', '#3b82f6', '#ef4444'],
+        borderWidth: 0
+      }]
     };
 
     const revenueLineData = {
-      labels: revenueChart?.map((r) => `T${r.time}`) || [],
-      datasets: revenueChart?.[0]
-        ? Object.keys(revenueChart[0])
-            .filter((k) => k !== "time")
-            .map((branchName, i) => ({
-              label: branchName,
-              data: revenueChart.map((r) => r[branchName] || 0),
-              borderColor: [
-                "#667eea",
-                "#f59e0b",
-                "#10b981",
-                "#ef4444",
-                "#8b5cf6",
-              ][i % 5],
-              backgroundColor: "transparent",
-              tension: 0.4,
-              borderWidth: 3,
-              pointRadius: 4,
-            }))
-        : [],
+      labels: revenueChart?.map(r => `T${r.time}`) || [],
+      datasets: revenueChart?.[0] ? Object.keys(revenueChart[0])
+        .filter(k => k !== 'time')
+        .map((branchName, i) => ({
+          label: branchName,
+          data: revenueChart.map(r => r[branchName] || 0),
+          borderColor: ['#667eea', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6'][i % 5],
+          backgroundColor: 'transparent',
+          tension: 0.4,
+          borderWidth: 3,
+          pointRadius: 4
+        })) : []
     };
 
     const chartOptions = {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: {
-          display: true,
-          position: "bottom",
-          labels: { padding: 15, font: { size: 12 } },
+        legend: { 
+          display: true, 
+          position: 'bottom',
+          labels: { padding: 15, font: { size: 12 } }
         },
         tooltip: {
-          backgroundColor: "rgba(0,0,0,0.8)",
+          backgroundColor: 'rgba(0,0,0,0.8)',
           padding: 12,
           cornerRadius: 8,
           callbacks: {
             label: (context) => {
               const value = context.parsed.y || context.parsed;
               return `${context.dataset.label}: ${formatCurrency(value)}`;
-            },
-          },
-        },
+            }
+          }
+        }
       },
       scales: {
         y: {
           ticks: {
-            callback: (value) => `${(value / 1000000).toFixed(1)}M`,
-          },
-        },
-      },
+            callback: (value) => `${(value / 1000000).toFixed(1)}M`
+          }
+        }
+      }
     };
 
     return (
@@ -401,22 +373,20 @@ const DashboardView = () => {
           <div>
             <h1 className="dashboard-title">Dashboard Tổng Quan</h1>
             <Space style={{ marginTop: 8 }}>
-              <Tag color="blue">
-                Tháng {selectedMonth}/{selectedYear}
-              </Tag>
+              <Tag color="blue">Tháng {selectedMonth}/{selectedYear}</Tag>
             </Space>
           </div>
           <div className="dashboard-controls">
-            <Select
-              value={selectedMonth}
-              onChange={handleMonthChange}
-              options={monthOptions}
+            <Select 
+              value={selectedMonth} 
+              onChange={handleMonthChange} 
+              options={monthOptions} 
               style={{ width: 120 }}
             />
-            <Select
-              value={selectedYear}
-              onChange={handleYearChange}
-              options={yearOptions}
+            <Select 
+              value={selectedYear} 
+              onChange={handleYearChange} 
+              options={yearOptions} 
               style={{ width: 100 }}
             />
             <Button icon={<ReloadOutlined />} onClick={refreshData}>
@@ -429,23 +399,21 @@ const DashboardView = () => {
           <Col xs={24} lg={16}>
             <Card
               style={{
-                background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
-                border: "none",
+                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                border: 'none',
                 borderRadius: 12,
-                height: "100%",
+                height: '100%'
               }}
             >
               <Statistic
                 title={
-                  <span
-                    style={{ color: "rgba(255,255,255,0.9)", fontSize: 16 }}
-                  >
-                    💰 Tổng doanh thu tháng {selectedMonth}/{selectedYear}
+                  <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: 16 }}>
+                    Tổng doanh thu tháng {selectedMonth}/{selectedYear}
                   </span>
                 }
                 value={totalRevenue}
                 precision={0}
-                valueStyle={{ color: "#fff", fontSize: 36, fontWeight: 700 }}
+                valueStyle={{ color: '#fff', fontSize: 36, fontWeight: 700 }}
                 suffix="₫"
                 formatter={(value) => formatNumber(value)}
               />
@@ -455,23 +423,21 @@ const DashboardView = () => {
           <Col xs={24} lg={8}>
             <Card
               style={{
-                background: "linear-gradient(135deg, #3b82f6 0%, #1e40af 100%)",
-                border: "none",
+                background: 'linear-gradient(135deg, #3b82f6 0%, #1e40af 100%)',
+                border: 'none',
                 borderRadius: 12,
-                height: "100%",
+                height: '100%'
               }}
             >
               <Statistic
                 title={
-                  <span
-                    style={{ color: "rgba(255,255,255,0.9)", fontSize: 14 }}
-                  >
-                    📦 Tổng đơn hàng
+                  <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: 14 }}>
+                    Tổng đơn hàng
                   </span>
                 }
                 value={totalOrders}
                 precision={0}
-                valueStyle={{ color: "#fff", fontSize: 32, fontWeight: 700 }}
+                valueStyle={{ color: '#fff', fontSize: 32, fontWeight: 700 }}
                 formatter={(value) => formatNumber(value)}
               />
             </Card>
@@ -479,23 +445,11 @@ const DashboardView = () => {
         </Row>
 
         <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
-          <Col xs={24} lg={12}>
-            <Card title="Doanh thu theo chi nhánh">
+          <Col xs={24}>
+            <Card title={`Doanh thu theo chi nhánh - T${selectedMonth}/${selectedYear}`}>
               <div style={{ height: 400 }}>
                 {revenueBarData.labels.length > 0 ? (
                   <Bar data={revenueBarData} options={chartOptions} />
-                ) : (
-                  <div className="no-data">Chưa có dữ liệu</div>
-                )}
-              </div>
-            </Card>
-          </Col>
-
-          <Col xs={24} lg={12}>
-            <Card title="Phân bố đơn hàng">
-              <div style={{ height: 400 }}>
-                {orderPieData.labels.length > 0 ? (
-                  <Pie data={orderPieData} options={chartOptions} />
                 ) : (
                   <div className="no-data">Chưa có dữ liệu</div>
                 )}
@@ -506,9 +460,7 @@ const DashboardView = () => {
 
         <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
           <Col xs={24}>
-            <Card
-              title={`Xu hướng doanh thu - Tháng ${selectedMonth}/${selectedYear}`}
-            >
+            <Card title="Xu hướng doanh thu theo tháng trong năm">
               <div style={{ height: 400 }}>
                 {revenueLineData.labels.length > 0 ? (
                   <Line data={revenueLineData} options={chartOptions} />
@@ -524,8 +476,8 @@ const DashboardView = () => {
   }
 
   return (
-    <div style={{ padding: 40, textAlign: "center" }}>
-      <h2 style={{ color: "#64748b" }}>Không có quyền truy cập</h2>
+    <div style={{ padding: 40, textAlign: 'center' }}>
+      <h2 style={{ color: '#64748b' }}>Không có quyền truy cập</h2>
     </div>
   );
 };

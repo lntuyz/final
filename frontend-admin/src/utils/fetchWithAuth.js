@@ -1,4 +1,4 @@
-import { tokenStorage } from "./token";
+import { tokenStorage } from "./token.js";
 
 export async function fetchWithAuth(url, options = {}) {
   const token = tokenStorage.get();

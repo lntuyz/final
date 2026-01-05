@@ -323,7 +323,7 @@
 // FIXED: Role mapping for Vietnamese role names
 import { createContext, useContext, useEffect, useState } from "react";
 import { message } from "antd";
-import { tokenStorage } from "../utils/token";
+import { tokenStorage } from "../utils/token.js";
 import { fetchWithAuth } from "../utils/fetchWithAuth";
 
 const AuthContext = createContext();
